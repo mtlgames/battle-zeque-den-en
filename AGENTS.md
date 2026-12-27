@@ -9,7 +9,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/bzd_en.sfc --out work/qa/warp/<name> --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 20000` (cold boot; shots from arrival, then stops; scenes: `tools/debug/scenes.lua`, how: `docs/re/debug.md`; never ask the user to play to a scene)
 - Warp all: `python -X utf8 tools/debug/warp_all.py [names] --rom build/bzd_en.sfc --sheet [--states]` (`--states` regenerates `work/states/<scene>.mss`; exit 1 if a scene is not reached)
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user; phase 9)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Battle Zeque Den (Japan).sfc` (gitignored; 1,572,864 bytes, no header; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE 2.2.1, https://github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Windows.zip, via `fetch_emu.py mesen`; gitignored; settings in `tools/emu-config/`). Savestates: `work/states/`.
